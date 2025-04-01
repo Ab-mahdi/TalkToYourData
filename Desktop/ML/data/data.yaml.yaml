@@ -1,0 +1,11 @@
+train: ../train/images  # Pfad zu deinem Trainingsdatensatz
+val: ../valid/images    # Pfad zu deinem Validierungsdatensatz
+test: ../test/images    # Pfad zu deinem Testdatensatz
+
+# Anzahl der Klassen
+nc: 2  # Es gibt nur 2 Klassen: "drone" und "non_drone"
+
+# Klassennamen
+names:
+  0: drone         # Klasse 0 ist "drone"
+  1: non_drone     # Klasse 1 ist "non_drone"
