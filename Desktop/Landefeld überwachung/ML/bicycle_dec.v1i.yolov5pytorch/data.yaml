@@ -1,0 +1,12 @@
+names:
+  1: non_drone
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: bicycle_dec
+  url: https://universe.roboflow.com/paulacava/bicycle_dec/dataset/1
+  version: 1
+  workspace: paulacava
+test: ../test/images
+train: ../train/images
+val: ../valid/images
