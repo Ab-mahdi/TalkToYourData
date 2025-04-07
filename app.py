@@ -1,8 +1,17 @@
+import os
+
 from flask import Flask, render_template, url_for, request, redirect
 from sqlalchemy import create_engine, text, MetaData, Table, Column, Sequence, Integer, String, select, delete, insert
 from mimetypes import guess_extension
 from uuid import uuid4
 
+STATIC_DIRECTORY = "static"
+
+## create static folder
+if not os.path.isdir(STATIC_DIRECTORY):
+    os.mkdir(STATIC_DIRECTORY)
+
+## initialize database
 app = Flask(__name__)
 engine = create_engine("sqlite:///data.db")
 meta = MetaData()
@@ -35,7 +44,7 @@ def insert_person():
     photo_filename = None
     if request.files['photo']:
         ext = guess_extension(request.files['photo'].mimetype)
-        photo_filename = f"static/photo_{str(uuid4())}{ext}"
+        photo_filename = os.path.join(STATIC_DIRECTORY, f"photo_{str(uuid4())}{ext}")
         request.files['photo'].save(photo_filename)
 
     with engine.connect() as conn:
