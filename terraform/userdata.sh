@@ -28,7 +28,7 @@ EOF
 
 # Create systemd unit
 
-cat <<EOF > /etc/systemd/system/photoalbum.service
+cat <<EOF > /etc/systemd/system/photo-album.service
 [Unit]
 Description=Photoalbum web application
 After=network.target
@@ -43,5 +43,5 @@ Restart=always
 WantedBy=multi-user.target
 EOF
 
-systemctl enable photoalbum
-systemctl start photoalbum
+systemctl enable photo-album
+systemctl start photo-album

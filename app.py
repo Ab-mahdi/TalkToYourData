@@ -18,7 +18,7 @@ s3_client = boto3.client('s3', config=my_config)
 BUCKET_NAME = os.environ.get('BUCKET_NAME', 'default-bucket-name')
 
 secrets_client = boto3.client('secretsmanager', config=my_config)
-db_credentials = json.loads(secrets_client.get_secret_value(SecretId=os.environ.get("DB_PASSWORD_SECRET_ID"))["SecretString"])
+db_credentials = json.loads(secrets_client.get_secret_value(SecretId=os.environ.get("DB_PASSWORD_SECRET_ARN"))["SecretString"])
 
 ## initialize database
 app = Flask(__name__)
@@ -28,7 +28,7 @@ meta = MetaData()
 meta.reflect(engine)
 try:
     photos = Table("photos", meta,
-        Column("id", Integer, Sequence("id_seq", start=1), primary_key=True),
+        Column("id", Integer, primary_key=True, autoincrement=True),
         Column("title", String(50)),
         Column("photo_filename", String(255))
     )

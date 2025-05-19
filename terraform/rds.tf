@@ -8,4 +8,5 @@ resource "aws_db_instance" "default" {
   manage_master_user_password = true
   username                    = "admin"
   vpc_security_group_ids      = [aws_security_group.rds.id]
+  skip_final_snapshot         = true
 }
