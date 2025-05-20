@@ -1,5 +1,10 @@
+resource "random_string" "random" {
+  length           = 8
+  special = false
+}
+
 resource "aws_s3_bucket" "default" {
-  bucket        = var.bucket_name
+  bucket        = "${var.bucket_name}-${lower(random_string.random.result)}"
   force_destroy = true
 }
 

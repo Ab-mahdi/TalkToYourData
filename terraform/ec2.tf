@@ -1,6 +1,6 @@
 locals {
   user_data_params = {
-    bucket_name            = var.bucket_name
+    bucket_name            = aws_s3_bucket.default.id
     db_name                = var.db_name
     db_host                = aws_db_instance.default.endpoint
     db_password_secret_arn = aws_db_instance.default.master_user_secret[0].secret_arn
