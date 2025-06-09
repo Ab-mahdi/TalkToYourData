@@ -1,27 +1,30 @@
-variable "bucket_name" {
-  type = string
-}
-
-variable "ec2_instance_type" {
-  type = string
-}
-
 variable "ami_id" {
-  type = string
+  description = "AMI for launch template"
 }
 
-variable "rds_instance_type" {
-  type = string
+variable "instance_type" {
+  description = "EC2 type"
+  default     = "t3.micro"
 }
 
-variable "db_name" {
-  type = string
+variable "instance_count" {
+  description = "ASG size"
+  default     = 1
 }
 
-variable "git_repo_url" {
-  type = string
+variable "http_port" {
+  description = "Public port"
+  default     = 80
 }
 
 variable "listen_port" {
-  type = number
+  description = "App port"
+  default     = 8080
 }
+
+# App / DB / S3
+variable "bucket_name" {}
+variable "db_name" {
+  default = "photo_album"
+}
+variable "git_repo_url" {}
