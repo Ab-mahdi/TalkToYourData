@@ -1,5 +1,5 @@
 ami_id         = "ami-05a3e0187917e3e24"
-instance_type  = "t4g.micro"
+instance_type  = "t3.micro"
 instance_count = 1
 
 bucket_name  = "iiw-cpc-photo-album"

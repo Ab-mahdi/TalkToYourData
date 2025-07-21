@@ -58,8 +58,8 @@ resource "aws_security_group_rule" "http" {
 }
 
 # Autoscaling group launch template with security group
-resource "aws_launch_template" "launch_template_571733" {
-  name_prefix            = "launch_template_571733"
+resource "aws_launch_template" "launch_template_571571" {
+  name_prefix            = "launch_template_571571"
   image_id               = data.aws_ssm_parameter.al2023.value
   instance_type          = var.instance_type
   user_data              = filebase64("userdata.sh")
@@ -71,13 +71,13 @@ resource "aws_launch_template" "launch_template_571733" {
 }
 
 # Autoscaling group
-resource "aws_autoscaling_group" "autoscaling_571733" {
+resource "aws_autoscaling_group" "autoscaling_571571" {
   max_size            = var.instance_count
   min_size            = var.instance_count
   desired_capacity    = var.instance_count
   vpc_zone_identifier = data.aws_subnets.default.ids
   launch_template {
-    id      = aws_launch_template.launch_template_571733.id
+    id      = aws_launch_template.launch_template_571571.id
     version = "$Latest"
   }
   target_group_arns = [aws_lb_target_group.photo_tg.arn]

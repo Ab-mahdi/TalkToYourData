@@ -6,7 +6,7 @@ output "alb_public_dns_names" {
 # Output for the Auto Scaling Group instances' public DNS names
 data "aws_instances" "asg_instances" {
   instance_tags = {
-    "aws:autoscaling:groupName" = aws_autoscaling_group.autoscaling_571733.name
+    "aws:autoscaling:groupName" = aws_autoscaling_group.autoscaling_571571.name
   }
 }
 
