@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Informatik in den Ingenieurwissenschaften - Cloud &amp; Parallel Computing</title>
+        <style>
+            table,td {
+                border-width: 1px;
+                border-color: black;
+                border-style: solid;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Herzlich Willkommen!</h1>
+        <p>Sie haben es geschafft: unser Anwendungsbeispiel für diesen Kurs läuft!</p>
+        <form action="{{insert_url}}" enctype="multipart/form-data" method="POST">
+            <table>
+                {% for p in photos %}
+                <tr>
+                    <td>{{p.title}}</td>
+                    <td>{% if p.photo_filename %}<a href="{{base_url}}/{{p.photo_filename}}" target="_blank"><img src="{{base_url}}/{{p.photo_filename}}" width="100"></a>{% endif %}</td>
+                    <td><a href="{{ delete_url }}?{{ {'id': p.id} | urlencode() }}">delete</a></td>
+                </tr>
+                {% endfor %}
+                <tr>
+                    <td><input type="text" name="title" width="100%"></td>
+                    <td><input type="file" name="photo"></td>
+                    <td><input type="submit" value="Save!"></td>
+                </tr>
+            </table>
+        </form>
+    </body>
+</html>
