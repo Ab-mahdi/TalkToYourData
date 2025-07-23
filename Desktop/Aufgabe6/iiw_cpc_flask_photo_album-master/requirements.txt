@@ -1,0 +1,4 @@
+sqlalchemy > 2.0.38
+flask >= 2.1.1
+Pillow
+pymysql
